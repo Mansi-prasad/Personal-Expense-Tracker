@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">₹</div>
+          <div>
+            <div class="brand-title-row">
+              <h1>Expense Tracker</h1>
+            </div>
+            <p class="subtitle" id="current-period-label">Track daily UPI, card &amp; cash spends</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" id="export-csv-btn" class="btn btn-secondary">Export CSV</button>
+          <button type="button" id="add-expense-btn" class="btn btn-primary">+ Add Transaction</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <!-- Summary KPI Cards -->
+      <section class="summary-grid" aria-label="Financial summary">
+        <article class="card kpi-card kpi-balance">
+          <span class="kpi-label">Net Balance</span>
+          <strong class="kpi-value" id="net-balance">₹55,260.00</strong>
+          <span class="kpi-meta" id="balance-meta">Income minus expenses</span>
+        </article>
+
+        <article class="card kpi-card kpi-income">
+          <span class="kpi-label">Total Income</span>
+          <strong class="kpi-value" id="total-income">₹75,000.00</strong>
+          <span class="kpi-meta" id="income-count">1 credit this period</span>
+        </article>
+
+        <article class="card kpi-card kpi-expense">
+          <span class="kpi-label">Total Expenses</span>
+          <strong class="kpi-value" id="total-expenses">₹19,740.00</strong>
+          <span class="kpi-meta" id="expense-count">2 spends this period</span>
+        </article>
+
+        <article class="card kpi-card">
+          <div class="kpi-top">
+            <div class="kpi-budget-title">
+              <span class="kpi-label">Monthly Budget Left</span>
+              <span class="budget-badge" id="budget-percent-badge">56.4% used</span>
+            </div>
+            <button type="button" id="edit-budget-btn" class="btn-link">Edit</button>
+          </div>
+          <strong class="kpi-value" id="budget-remaining">₹15,260.00</strong>
+          <div class="progress-track">
+            <div class="progress-fill" id="budget-progress-bar" style="width: 56.4%"></div>
+          </div>
+          <span class="kpi-meta" id="budget-status-text">₹19,740.00 of ₹35,000.00 limit</span>
+
+          <form id="budget-form" class="budget-inline-form" hidden>
+            <div class="input-prefix-wrap input-prefix-sm">
+              <span class="input-prefix">₹</span>
+              <input type="number" id="budget-input" min="0" step="1" placeholder="35000" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Save</button>
+            <button type="button" id="cancel-budget-btn" class="btn btn-secondary btn-sm">Cancel</button>
+          </form>
+        </article>
+      </section>
+
+      <!-- Main Dashboard -->
+      <div class="dashboard-grid">
+        <section class="card">
+          <div class="section-header">
+            <div>
+              <h2>Recent Transactions</h2>
+              <p class="subtitle" id="transactions-count">Showing 3 transactions</p>
+            </div>
+            <div class="section-actions">
+              <button type="button" id="reset-filters-btn" class="btn btn-ghost btn-sm">Reset Filters</button>
+              <button type="button" id="clear-all-btn" class="btn btn-danger-ghost btn-sm">Clear All</button>
+            </div>
+          </div>
+
+          <!-- Two-row Filter Bar -->
+          <form class="filters-bar" id="filters-form">
+            <div class="filter-row-search">
+              <input type="search" id="search-input" placeholder="Search merchant, note, or item..." />
+              <select id="sort-by" aria-label="Sort transactions">
+                <option value="date-desc">Newest First</option>
+                <option value="date-asc">Oldest First</option>
+                <option value="amount-desc">Highest Amount</option>
+                <option value="amount-asc">Lowest Amount</option>
+              </select>
+            </div>
+
+            <div class="filter-row-selects">
+              <select id="filter-type" aria-label="Filter by type">
+                <option value="all">All Types</option>
+                <option value="expense">Expenses</option>
+                <option value="income">Income</option>
+              </select>
+
+              <select id="filter-category" aria-label="Filter by category">
+                <option value="all">All Categories</option>
+                <option value="groceries">Groceries &amp; Ration</option>
+                <option value="food">Food &amp; Dining</option>
+                <option value="housing">Rent &amp; Maintenance</option>
+                <option value="utilities">Bills &amp; Recharge</option>
+                <option value="transport">Travel &amp; Fuel</option>
+                <option value="shopping">Shopping</option>
+                <option value="health">Medical &amp; Pharmacy</option>
+                <option value="family">Family &amp; Transfers</option>
+                <option value="entertainment">Entertainment</option>
+                <option value="salary">Salary</option>
+                <option value="freelance">Business / Freelance</option>
+                <option value="other">Other</option>
+              </select>
+
+              <select id="filter-payment" aria-label="Filter by payment mode">
+                <option value="all">All Modes</option>
+                <option value="upi">UPI</option>
+                <option value="cash">Cash</option>
+                <option value="card">Card</option>
+                <option value="netbanking">Net Banking</option>
+              </select>
+
+              <input type="month" id="filter-month" aria-label="Filter by month" />
+            </div>
+          </form>
+
+          <!-- Sample rows (js/ui.js will clear & render dynamically) -->
+          <ul id="expense-list" class="transaction-list">
+            <li class="transaction-item" data-id="sample-1">
+              <div class="tx-main">
+                <span class="tx-avatar avatar-groceries" aria-hidden="true">🛒</span>
+                <div class="tx-details">
+                  <div class="tx-title-row">
+                    <span class="tx-title">Blinkit Groceries &amp; Milk</span>
+                    <span class="category-badge badge-groceries">Groceries</span>
+                  </div>
+                  <span class="tx-meta">12 Dec 2026 &middot; <span class="payment-chip">UPI</span> &middot; Vegetables &amp; dairy</span>
+                </div>
+              </div>
+              <div class="tx-right">
+                <span class="tx-amount amount-expense">-₹1,240.00</span>
+                <div class="tx-actions">
+                  <button type="button" class="btn-icon btn-edit" aria-label="Edit">Edit</button>
+                  <button type="button" class="btn-icon btn-delete" aria-label="Delete">Del</button>
+                </div>
+              </div>
+            </li>
+
+            <li class="transaction-item" data-id="sample-2">
+              <div class="tx-main">
+                <span class="tx-avatar avatar-housing" aria-hidden="true">🏠</span>
+                <div class="tx-details">
+                  <div class="tx-title-row">
+                    <span class="tx-title">House Rent &amp; Maintenance</span>
+                    <span class="category-badge badge-housing">Housing</span>
+                  </div>
+                  <span class="tx-meta">01 Dec 2026 &middot; <span class="payment-chip">Net Banking</span> &middot; Flat rent</span>
+                </div>
+              </div>
+              <div class="tx-right">
+                <span class="tx-amount amount-expense">-₹18,500.00</span>
+                <div class="tx-actions">
+                  <button type="button" class="btn-icon btn-edit" aria-label="Edit">Edit</button>
+                  <button type="button" class="btn-icon btn-delete" aria-label="Delete">Del</button>
+                </div>
+              </div>
+            </li>
+
+            <li class="transaction-item" data-id="sample-3">
+              <div class="tx-main">
+                <span class="tx-avatar avatar-salary" aria-hidden="true">💼</span>
+                <div class="tx-details">
+                  <div class="tx-title-row">
+                    <span class="tx-title">Monthly Salary Credit</span>
+                    <span class="category-badge badge-salary">Salary</span>
+                  </div>
+                  <span class="tx-meta">01 Dec 2026 &middot; <span class="payment-chip">Net Banking</span> &middot; Direct credit</span>
+                </div>
+              </div>
+              <div class="tx-right">
+                <span class="tx-amount amount-income">+₹75,000.00</span>
+                <div class="tx-actions">
+                  <button type="button" class="btn-icon btn-edit" aria-label="Edit">Edit</button>
+                  <button type="button" class="btn-icon btn-delete" aria-label="Delete">Del</button>
+                </div>
+              </div>
+            </li>
+          </ul>
+
+          <div id="empty-state" class="empty-state" hidden>
+            <p class="empty-title">No transactions found</p>
+            <p class="subtitle">Record a UPI, cash, or card entry, or clear active filters.</p>
+            <button type="button" id="empty-add-btn" class="btn btn-primary btn-sm">+ Add Entry</button>
+          </div>
+        </section>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+          <section class="card">
+            <h2>Spending by Category</h2>
+            <p class="subtitle">Share of total expenses</p>
+
+            <ul id="category-breakdown" class="breakdown-list">
+              <li>
+                <div class="breakdown-row">
+                  <span class="legend-name"><span class="dot dot-housing"></span>Rent &amp; Maintenance</span>
+                  <span class="breakdown-val">₹18,500.00 (93.7%)</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill fill-housing" style="width: 93.7%"></div>
+                </div>
+              </li>
+              <li>
+                <div class="breakdown-row">
+                  <span class="legend-name"><span class="dot dot-groceries"></span>Groceries &amp; Ration</span>
+                  <span class="breakdown-val">₹1,240.00 (6.3%)</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill fill-groceries" style="width: 6.3%"></div>
+                </div>
+              </li>
+            </ul>
+            <p id="breakdown-empty" class="subtitle" hidden>Add expenses to see category split.</p>
+          </section>
+
+          <section class="card">
+            <h2>Payment Mode Expenses</h2>
+            <p class="subtitle">Where your money goes from</p>
+
+            <div class="stacked-bar" id="payment-split-bar">
+              <span class="split-seg seg-netbanking" style="width: 93.7%"></span>
+              <span class="split-seg seg-upi" style="width: 6.3%"></span>
+            </div>
+
+            <ul id="payment-breakdown" class="legend-list">
+              <li class="legend-item">
+                <span class="legend-name"><span class="dot dot-netbanking"></span>Net Banking</span>
+                <strong>₹18,500.00</strong>
+              </li>
+              <li class="legend-item">
+                <span class="legend-name"><span class="dot dot-upi"></span>UPI</span>
+                <strong>₹1,240.00</strong>
+              </li>
+              <li class="legend-item">
+                <span class="legend-name"><span class="dot dot-card"></span>Card / Cash</span>
+                <strong>₹0.00</strong>
+              </li>
+            </ul>
+          </section>
+
+          <section class="card">
+            <h2>Quick Insights</h2>
+            <dl class="insights-list">
+              <div class="insight-row"><dt>Top Spend Category</dt><dd id="insight-top-category">Rent &amp; Maintenance</dd></div>
+              <div class="insight-row"><dt>Average Expense</dt><dd id="insight-avg-expense">₹9,870.00</dd></div>
+              <div class="insight-row"><dt>Largest Expense</dt><dd id="insight-max-expense">₹18,500.00</dd></div>
+              <div class="insight-row"><dt>Savings Rate</dt><dd id="insight-savings-rate" class="text-income">73.7%</dd></div>
+            </dl>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Add / Edit Modal -->
+    <div id="expense-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <h2 id="modal-title">Add Transaction</h2>
+            <p class="subtitle">Record an expense or income entry in ₹</p>
+          </div>
+          <button type="button" id="close-modal-btn" class="btn-close" aria-label="Close modal">&times;</button>
+        </div>
+
+        <form id="expense-form" class="modal-form">
+          <input type="hidden" id="expense-id" name="id" />
+
+          <div class="form-group">
+            <span class="form-label">Transaction Type</span>
+            <div class="segmented">
+              <label><input type="radio" name="type" value="expense" id="type-expense" checked /><span>Expense</span></label>
+              <label><input type="radio" name="type" value="income" id="type-income" /><span>Income</span></label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="expense-title" class="form-label">Title / Merchant</label>
+            <input type="text" id="expense-title" name="title" placeholder="e.g., Blinkit groceries, Metro recharge" maxlength="80" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="expense-amount" class="form-label">Amount (₹)</label>
+              <div class="input-prefix-wrap">
+                <span class="input-prefix">₹</span>
+                <input type="number" id="expense-amount" name="amount" placeholder="0.00" min="0.01" step="0.01" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="expense-date" class="form-label">Date</label>
+              <input type="date" id="expense-date" name="date" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="expense-category" class="form-label">Category</label>
+              <select id="expense-category" name="category" required>
+                <option value="groceries">Groceries &amp; Ration</option>
+                <option value="food">Food &amp; Dining</option>
+                <option value="housing">Rent &amp; Maintenance</option>
+                <option value="utilities">Bills &amp; Recharge</option>
+                <option value="transport">Travel &amp; Fuel</option>
+                <option value="shopping">Shopping</option>
+                <option value="health">Medical &amp; Pharmacy</option>
+                <option value="family">Family &amp; Transfers</option>
+                <option value="entertainment">Entertainment</option>
+                <option value="salary">Salary</option>
+                <option value="freelance">Business / Freelance</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="expense-payment" class="form-label">Payment Mode</label>
+              <select id="expense-payment" name="paymentMode" required>
+                <option value="upi">UPI (GPay / PhonePe)</option>
+                <option value="cash">Cash</option>
+                <option value="card">Debit / Credit Card</option>
+                <option value="netbanking">Net Banking</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="expense-notes" class="form-label">Notes (optional)</label>
+            <textarea id="expense-notes" name="notes" rows="2" maxlength="200" placeholder="Optional details..."></textarea>
+          </div>
+
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+
+          <div class="modal-footer">
+            <button type="button" id="cancel-expense-btn" class="btn btn-secondary">Cancel</button>
+            <button type="submit" id="save-expense-btn" class="btn btn-primary">Save Transaction</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden>Transaction saved</div>
+  </body>
+</html>
