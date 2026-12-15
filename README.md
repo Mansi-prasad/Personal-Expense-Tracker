@@ -6,10 +6,10 @@ A lightweight, responsive personal finance and expense tracking web app built wi
 
 ## Features
 
-- **Add, Edit & Delete Transactions**: Track both **Expenses** and **Income** with title/merchant, amount (`₹`), date, category, payment mode, and optional notes.
+- **Add, Edit & Delete Transactions**: Track both **Expenses** and **Income** with title, amount (`₹`), date, category, payment mode, and optional notes.
 - **Monthly Budget Tracker**: Set and edit a monthly spending limit (defaults to `₹35,000`) with a live progress bar that highlights warning (`>= 80%`) and over-budget (`> 100%`) states.
 - **Search, Filter & Sort**:
-  - Search by merchant title, notes, category, or payment mode.
+  - Search by title, notes, category, or payment mode.
   - Filter by transaction type (`Expense` / `Income`), category, payment mode (`UPI`, `Cash`, `Card`, `Net Banking`), and month.
   - Sort by newest/oldest date or highest/lowest amount.
 - **Visual Breakdowns & Insights**:
@@ -18,8 +18,10 @@ A lightweight, responsive personal finance and expense tracking web app built wi
   - **Quick Insights**: Top spend category, average expense, largest expense, and savings rate.
 - **CSV Export**: Download currently filtered transactions as a `.csv` file (`expenses-YYYY-MM-DD.csv`) ready for Excel or Google Sheets.
 - **Persistent Storage**: Automatically saves transactions and budget settings in browser `localStorage` (seeds 3 sample entries on first visit).
+- **REST API Integration**: Uses `fetch()` and `async/await` with JSONPlaceholder for demo API reads and CRUD requests. API loading, success, HTTP status, and error states are displayed in the dashboard.
+- **Offline-first Behavior**: Transactions remain usable from `localStorage` even when the API is unavailable.
+- **ES Modules**: JavaScript is split into readable storage, calculation, UI, and application modules.
 - **Responsive Design**: Adapts cleanly across desktop, tablet, and mobile screens.
-- **INR (`₹`) Formatting**: Formats balances, expenses, income, and budgets using Indian numbering (`en-IN`).
 
 ## Project Structure
 
@@ -41,7 +43,19 @@ Personal Expense Tracker/
 No build tools, package managers, or backend server are required.
 
 1. Download or clone this repository.
-2. Open [index.html](index.html) directly in any modern web browser (Chrome, Edge, Firefox, Safari) — or serve the folder using a local static server (such as VS Code Live Server).
+2. Open the project in VS Code.
+3. Start a local static server, for example with the Live Server extension.
+4. Open the local server URL in any modern browser.
+
+ES modules should be served through HTTP rather than opened with a `file://` URL.
+
+### API behavior
+
+The project uses [JSONPlaceholder](https://jsonplaceholder.typicode.com/) as a demo REST API.
+It demonstrates `GET`, `POST`, `PUT`, and `DELETE` requests using JSON and HTTP status codes.
+JSONPlaceholder is suitable for API demonstrations but does not permanently store expense changes.
+The expense tracker therefore keeps actual transactions in browser `localStorage`; API requests are
+displayed as synchronization activity and do not prevent the app from working offline.
 
 ## Categories & Payment Modes
 
