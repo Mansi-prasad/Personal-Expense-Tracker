@@ -11,10 +11,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/style.css" />
-    <script src="js/storage.js" defer></script>
-    <script src="js/calculate.js" defer></script>
-    <script src="js/ui.js" defer></script>
-    <script src="js/app.js" defer></script>
+    <script type="module" src="js/app.js"></script>
   </head>
   <body>
     <header class="header">
@@ -99,7 +96,7 @@
           <!-- Two-row Filter Bar -->
           <form class="filters-bar" id="filters-form">
             <div class="filter-row-search">
-              <input type="search" id="search-input" placeholder="Search merchant, note, or item..." />
+              <input type="search" id="search-input" placeholder="Search title, note, or item..." />
               <select id="sort-by" aria-label="Sort transactions">
                 <option value="date-desc">Newest First</option>
                 <option value="date-asc">Oldest First</option>
@@ -276,6 +273,19 @@
               <div class="insight-row"><dt>Savings Rate</dt><dd id="insight-savings-rate" class="text-income">73.7%</dd></div>
             </dl>
           </section>
+
+          <section class="card api-card">
+            <div class="api-header">
+              <div>
+                <h2>API Activity</h2>
+                <p class="subtitle" id="api-status-text">Demo REST API status</p>
+              </div>
+              <button type="button" id="api-refresh-btn" class="btn btn-secondary btn-sm">Refresh</button>
+            </div>
+            <p id="api-loading" class="api-loading" hidden>Loading API data...</p>
+            <p id="api-error" class="api-error" role="alert" hidden></p>
+            <ul id="api-list" class="api-list"></ul>
+          </section>
         </aside>
       </div>
     </main>
@@ -303,7 +313,7 @@
           </div>
 
           <div class="form-group">
-            <label for="expense-title" class="form-label">Title / Merchant</label>
+            <label for="expense-title" class="form-label">Title</label>
             <input type="text" id="expense-title" name="title" placeholder="e.g., Blinkit groceries, Metro recharge" maxlength="80" required />
           </div>
 

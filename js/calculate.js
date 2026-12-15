@@ -1,6 +1,6 @@
 // Pure helpers for formatting, filtering, sorting, and financial calculations
 
-const CATEGORIES = {
+export const CATEGORIES = {
   groceries: { label: "Groceries & Ration", badge: "Groceries", icon: "🛒" },
   food: { label: "Food & Dining", badge: "Food", icon: "🍽️" },
   housing: { label: "Rent & Maintenance", badge: "Housing", icon: "🏠" },
@@ -15,7 +15,7 @@ const CATEGORIES = {
   other: { label: "Other", badge: "Other", icon: "📌" },
 };
 
-const PAYMENT_MODES = {
+export const PAYMENT_MODES = {
   upi: "UPI",
   cash: "Cash",
   card: "Card",
@@ -29,12 +29,12 @@ const inrFormatter = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 2,
 });
 
-function formatINR(amount) {
+export function formatINR(amount) {
   const num = Number(amount) || 0;
   return inrFormatter.format(num);
 }
 
-function formatDisplayDate(dateStr) {
+export function formatDisplayDate(dateStr) {
   if (!dateStr) return "";
   const [year, month, day] = dateStr.split("-").map(Number);
   const date = new Date(year, month - 1, day);
@@ -45,15 +45,15 @@ function formatDisplayDate(dateStr) {
   });
 }
 
-function getCategoryMeta(categoryKey) {
+export function getCategoryMeta(categoryKey) {
   return CATEGORIES[categoryKey] || CATEGORIES.other;
 }
 
-function getPaymentLabel(modeKey) {
+export function getPaymentLabel(modeKey) {
   return PAYMENT_MODES[modeKey] || "Other";
 }
 
-function filterAndSortTransactions(transactions, filters) {
+export function filterAndSortTransactions(transactions, filters) {
   const search = (filters.search || "").trim().toLowerCase();
 
   const filtered = transactions.filter((tx) => {
@@ -87,7 +87,7 @@ function filterAndSortTransactions(transactions, filters) {
   });
 }
 
-function calculateSummary(transactions, budget) {
+export function calculateSummary(transactions, budget) {
   let totalIncome = 0;
   let totalExpenses = 0;
   let incomeCount = 0;
@@ -119,7 +119,7 @@ function calculateSummary(transactions, budget) {
   };
 }
 
-function calculateCategoryBreakdown(transactions) {
+export function calculateCategoryBreakdown(transactions) {
   const expenses = transactions.filter((tx) => tx.type === "expense");
   const total = expenses.reduce((sum, tx) => sum + tx.amount, 0);
 
@@ -140,7 +140,7 @@ function calculateCategoryBreakdown(transactions) {
     .sort((a, b) => b.amount - a.amount);
 }
 
-function calculatePaymentSplit(transactions) {
+export function calculatePaymentSplit(transactions) {
   const expenses = transactions.filter((tx) => tx.type === "expense");
   const total = expenses.reduce((sum, tx) => sum + tx.amount, 0);
 
@@ -164,7 +164,7 @@ function calculatePaymentSplit(transactions) {
   };
 }
 
-function calculateInsights(transactions, summary, categoryBreakdown) {
+export function calculateInsights(transactions, summary, categoryBreakdown) {
   const expenses = transactions.filter((tx) => tx.type === "expense");
 
   const topCategory = categoryBreakdown.length > 0 ? categoryBreakdown[0].label : "—";

@@ -398,6 +398,58 @@ input:focus, select:focus, textarea:focus {
 .insight-row dt { color: var(--text-muted); }
 .insight-row dd { font-weight: 700; font-variant-numeric: tabular-nums; }
 
+.api-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.api-loading,
+.api-error {
+  font-size: 0.78rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 8px;
+}
+
+.api-loading {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.api-error {
+  color: var(--expense);
+  background: var(--expense-soft);
+}
+
+.api-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.api-item {
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-subtle);
+}
+
+.api-item strong {
+  display: block;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.api-item span {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
 /* Modal & Toast */
 .modal-backdrop {
   position: fixed;

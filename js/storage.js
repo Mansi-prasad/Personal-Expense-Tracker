@@ -1,11 +1,11 @@
 // Handles saving and loading transactions & monthly budget from localStorage
 
-const STORAGE_KEYS = {
+export const STORAGE_KEYS = {
   TRANSACTIONS: "expense_tracker_transactions_v1",
   BUDGET: "expense_tracker_budget_v1",
 };
 
-const DEFAULT_BUDGET = 35000;
+export const DEFAULT_BUDGET = 35000;
 
 const STARTER_TRANSACTIONS = [
   {
@@ -40,7 +40,7 @@ const STARTER_TRANSACTIONS = [
   },
 ];
 
-function getTransactions() {
+export function getTransactions() {
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.TRANSACTIONS);
     if (raw === null) {
@@ -56,7 +56,7 @@ function getTransactions() {
   }
 }
 
-function saveTransactions(transactions) {
+export function saveTransactions(transactions) {
   try {
     localStorage.setItem(STORAGE_KEYS.TRANSACTIONS, JSON.stringify(transactions));
   } catch (err) {
@@ -64,7 +64,7 @@ function saveTransactions(transactions) {
   }
 }
 
-function getBudget() {
+export function getBudget() {
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.BUDGET);
     if (raw === null) return DEFAULT_BUDGET;
@@ -76,7 +76,7 @@ function getBudget() {
   }
 }
 
-function saveBudget(amount) {
+export function saveBudget(amount) {
   try {
     localStorage.setItem(STORAGE_KEYS.BUDGET, String(amount));
   } catch (err) {

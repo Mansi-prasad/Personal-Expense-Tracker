@@ -1,6 +1,12 @@
 // Handles DOM rendering, modal state, inline budget form, and toast messages
+import {
+  formatINR,
+  formatDisplayDate,
+  getCategoryMeta,
+  getPaymentLabel,
+} from "./calculate.js";
 
-const dom = {
+export const dom = {
   periodLabel: document.getElementById("current-period-label"),
   netBalance: document.getElementById("net-balance"),
   balanceMeta: document.getElementById("balance-meta"),
@@ -48,7 +54,7 @@ const dom = {
 
 let toastTimer = null;
 
-function renderPeriodLabel(monthValue) {
+export function renderPeriodLabel(monthValue) {
   if (!monthValue) {
     dom.periodLabel.textContent = "Track daily UPI, card & cash spends";
     return;
@@ -61,7 +67,7 @@ function renderPeriodLabel(monthValue) {
   dom.periodLabel.textContent = `Showing overview for ${label}`;
 }
 
-function renderSummary(summary) {
+export function renderSummary(summary) {
   const balanceSign = summary.netBalance < 0 ? "-" : "";
   dom.netBalance.textContent = `${balanceSign}${formatINR(Math.abs(summary.netBalance))}`;
   dom.netBalance.classList.toggle("text-expense", summary.netBalance < 0);
@@ -174,7 +180,7 @@ function createTransactionElement(tx) {
   return li;
 }
 
-function renderTransactions(transactions) {
+export function renderTransactions(transactions) {
   dom.expenseList.innerHTML = "";
 
   const count = transactions.length;
@@ -195,7 +201,7 @@ function renderTransactions(transactions) {
   dom.expenseList.appendChild(fragment);
 }
 
-function renderCategoryBreakdown(breakdown) {
+export function renderCategoryBreakdown(breakdown) {
   dom.categoryBreakdown.innerHTML = "";
 
   if (breakdown.length === 0) {
@@ -237,7 +243,7 @@ function renderCategoryBreakdown(breakdown) {
   }
 }
 
-function renderPaymentSplit(split) {
+export function renderPaymentSplit(split) {
   dom.paymentSplitBar.innerHTML = "";
   dom.paymentBreakdown.innerHTML = "";
 
@@ -267,7 +273,7 @@ function renderPaymentSplit(split) {
   }
 }
 
-function renderInsights(insights) {
+export function renderInsights(insights) {
   dom.insightTopCategory.textContent = insights.topCategory;
   dom.insightAvgExpense.textContent = formatINR(insights.avgExpense);
   dom.insightMaxExpense.textContent = formatINR(insights.maxExpense);
@@ -283,7 +289,7 @@ function getTodayISO() {
   return new Date(now.getTime() - offsetMs).toISOString().slice(0, 10);
 }
 
-function openTransactionModal(transaction = null) {
+export function openTransactionModal(transaction = null) {
   clearFormError();
 
   if (transaction) {
@@ -311,22 +317,22 @@ function openTransactionModal(transaction = null) {
   dom.expenseTitle.focus();
 }
 
-function closeTransactionModal() {
+export function closeTransactionModal() {
   dom.modal.hidden = true;
   clearFormError();
 }
 
-function showFormError(message) {
+export function showFormError(message) {
   dom.formError.textContent = message;
   dom.formError.hidden = false;
 }
 
-function clearFormError() {
+export function clearFormError() {
   dom.formError.textContent = "";
   dom.formError.hidden = true;
 }
 
-function toggleBudgetForm(show, currentBudget = 0) {
+export function toggleBudgetForm(show, currentBudget = 0) {
   dom.budgetForm.hidden = !show;
   if (show) {
     dom.budgetInput.value = currentBudget;
@@ -334,7 +340,7 @@ function toggleBudgetForm(show, currentBudget = 0) {
   }
 }
 
-function showToast(message) {
+export function showToast(message) {
   dom.toast.textContent = message;
   dom.toast.hidden = false;
 
