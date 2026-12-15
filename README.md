@@ -1,8 +1,8 @@
-# Personal Expense Tracker (INR ₹)
+# Personal Expense Tracker
 
 A lightweight, responsive personal finance and expense tracking web app built with vanilla HTML, CSS, and JavaScript. Designed for everyday a person spending, including UPI, cash, card, and net banking tracking, with offline persistence in `localStorage`.
 
-** LINK: 
+** LINK:  https://personal-expense-tracker06.netlify.app/
 
 ## Features
 
